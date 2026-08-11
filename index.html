@@ -1,0 +1,519 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How Well Do You Know Me? 💫</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #f7d9ff, #dce8ff);
+      color: #222;
+      display: flex;
+      justify-content: center;
+      padding: 25px 15px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 25px;
+      padding: 30px;
+      box-shadow: 0 15px 45px rgba(0,0,0,0.12);
+      margin-bottom: 20px;
+    }
+
+    .welcome {
+      text-align: center;
+    }
+
+    .emoji {
+      font-size: 55px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    .start-btn,
+    .submit-btn {
+      border: none;
+      border-radius: 14px;
+      padding: 14px 25px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      background: #7c4dff;
+      color: white;
+      transition: 0.2s;
+    }
+
+    .start-btn:hover,
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.9;
+    }
+
+    #quiz {
+      display: none;
+    }
+
+    .question {
+      margin-bottom: 30px;
+    }
+
+    .question h2 {
+      font-size: 19px;
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+
+    .option {
+      display: block;
+      padding: 13px;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      margin: 8px 0;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .option:hover {
+      background: #f4efff;
+    }
+
+    .option input {
+      margin-right: 8px;
+    }
+
+    textarea,
+    input[type="text"] {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      font-size: 15px;
+      resize: vertical;
+      outline: none;
+    }
+
+    textarea:focus,
+    input[type="text"]:focus {
+      border-color: #7c4dff;
+    }
+
+    .name-box {
+      margin-bottom: 30px;
+    }
+
+    .name-box label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .success {
+      text-align: center;
+    }
+
+    .success .big {
+      font-size: 60px;
+      margin-bottom: 15px;
+    }
+
+    .success h2 {
+      margin-bottom: 12px;
+    }
+
+    .success p {
+      color: #666;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 500px) {
+      .card {
+        padding: 22px;
+      }
+
+      h1 {
+        font-size: 27px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- Welcome -->
+  <div class="card welcome" id="welcome">
+    <div class="emoji">✨</div>
+
+    <h1>How Well Do You Know Me?</h1>
+
+    <p class="subtitle">
+      Okay... let's see how well you actually know me. 😏
+      <br>
+      Some questions are easy.
+      Some are completely random.
+      And a few might expose you. 😂
+    </p>
+
+    <button class="start-btn" onclick="startQuiz()">
+      Let's Begin 🚀
+    </button>
+  </div>
+
+
+  <!-- Quiz -->
+  <div class="card" id="quiz">
+
+    <div class="name-box">
+      <label>Your name</label>
+      <input type="text" id="personName" placeholder="Enter your name">
+    </div>
+
+
+    <div class="question">
+      <h2>1. What do you think is my biggest strength?</h2>
+
+      <label class="option">
+        <input type="radio" name="q1" value="My confidence">
+        My confidence
+      </label>
+
+      <label class="option">
+        <input type="radio" name="q1" value="My sense of humor">
+        My sense of humor 😂
+      </label>
+
+      <label class="option">
+        <input type="radio" name="q1" value="My kindness">
+        My kindness
+      </label>
+
+      <label class="option">
+        <input type="radio" name="q1" value="My intelligence">
+        My intelligence 🧠
+      </label>
+    </div>
+
+
+    <div class="question">
+      <h2>2. What is probably my most annoying habit? 😂</h2>
+
+      <textarea id="q2" rows="3"
+        placeholder="Be honest... I can handle it 😭"></textarea>
+    </div>
+
+
+    <div class="question">
+      <h2>3. If I suddenly disappeared for a whole day, where would I probably be?</h2>
+
+      <label class="option">
+        <input type="radio" name="q3" value="Sleeping">
+        Sleeping 😴
+      </label>
+
+      <label class="option">
+        <input type="radio" name="q3" value="Gaming">
+        Gaming 🎮
+      </label>
+
+      <label class="option">
+        <input type="radio" name="q3" value="With friends">
+        With friends
+      </label>
+
+      <label class="option">
+        <input type="radio" name="q3" value="Somewhere completely random">
+        Somewhere completely random 😂
+      </label>
+    </div>
+
+
+    <div class="question">
+      <h2>4. Describe me using exactly THREE words.</h2>
+
+      <textarea id="q4" rows="3"
+        placeholder="Only three words 👀"></textarea>
+    </div>
+
+
+    <div class="question">
+      <h2>5. What do you think makes me laugh the most?</h2>
+
+      <textarea id="q5" rows="3"
+        placeholder="Your best guess..."></textarea>
+    </div>
+
+
+    <div class="question">
+      <h2>6. Which one sounds most like me?</h2>
+
+      <label class="option">
+        <input type="radio" name="q6" value="Overthinks everything">
+        Overthinks everything 🤯
+      </label>
+
+      <label class="option">
+        <input type="radio" name="q6" value="Never worries">
+        Never worries 😎
+      </label>
+
+      <label class="option">
+        <input type="radio" name="q6" value="Changes plans randomly">
+        Changes plans randomly 😂
+      </label>
+
+      <label class="option">
+        <input type="radio" name="q6" value="Always has a plan">
+        Always has a plan
+      </label>
+    </div>
+
+
+    <div class="question">
+      <h2>7. What was your first impression of me?</h2>
+
+      <textarea id="q7" rows="3"
+        placeholder="Tell the truth 👀"></textarea>
+    </div>
+
+
+    <div class="question">
+      <h2>8. If you could ask me ONE completely crazy question, what would it be?</h2>
+
+      <textarea id="q8" rows="3"
+        placeholder="Go as crazy as you want 😂"></textarea>
+    </div>
+
+
+    <div class="question">
+      <h2>9. What is one thing you think I overthink?</h2>
+
+      <textarea id="q9" rows="3"
+        placeholder="Hmm..."></textarea>
+    </div>
+
+
+    <div class="question">
+      <h2>10. Final question: How well do you REALLY think you know me?</h2>
+
+      <label class="option">
+        <input type="radio" name="q10" value="Not very well 😭">
+        Not very well 😭
+      </label>
+
+      <label class="option">
+        <input type="radio" name="q10" value="Pretty well">
+        Pretty well 🙂
+      </label>
+
+      <label class="option">
+        <input type="radio" name="q10" value="Very well">
+        Very well 😎
+      </label>
+
+      <label class="option">
+        <input type="radio" name="q10" value="I know you better than you know yourself 😂">
+        I know you better than you know yourself 😂
+      </label>
+    </div>
+
+
+    <button class="submit-btn" onclick="submitQuiz()">
+      Submit My Answers 💫
+    </button>
+
+  </div>
+
+
+  <!-- Success -->
+  <div class="card success hidden" id="success">
+
+    <div class="big">🎉</div>
+
+    <h2>Answers Submitted!</h2>
+
+    <p>
+      Thank you for surviving the questions. 😂
+      <br><br>
+      Your answers have been sent successfully.
+    </p>
+
+  </div>
+
+</div>
+
+
+<script>
+
+const SUPABASE_URL = "https://jdspooirgbgrnkwxxtfa.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_wlsRaK5FjcnBJ6JDZSAi-w_Vm9tSD8v";
+
+
+function startQuiz() {
+
+  document.getElementById("welcome").style.display = "none";
+
+  document.getElementById("quiz").style.display = "block";
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+}
+
+
+function getRadioValue(name) {
+
+  const selected =
+    document.querySelector(
+      `input[name="${name}"]:checked`
+    );
+
+  return selected ? selected.value : "";
+}
+
+
+async function submitQuiz() {
+
+  const personName =
+    document.getElementById("personName").value.trim();
+
+  if (!personName) {
+
+    alert("Please enter your name first 😊");
+
+    return;
+  }
+
+
+  const answers = {
+
+    name: personName,
+
+    question1:
+      getRadioValue("q1"),
+
+    question2:
+      document.getElementById("q2").value.trim(),
+
+    question3:
+      getRadioValue("q3"),
+
+    question4:
+      document.getElementById("q4").value.trim(),
+
+    question5:
+      document.getElementById("q5").value.trim(),
+
+    question6:
+      getRadioValue("q6"),
+
+    question7:
+      document.getElementById("q7").value.trim(),
+
+    question8:
+      document.getElementById("q8").value.trim(),
+
+    question9:
+      document.getElementById("q9").value.trim(),
+
+    question10:
+      getRadioValue("q10")
+  };
+
+
+  try {
+
+    const response = await fetch(
+      `${SUPABASE_URL}/rest/v1/quiz_answers`,
+      {
+        method: "POST",
+
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_KEY,
+          "Authorization": `Bearer ${SUPABASE_KEY}`,
+          "Prefer": "return=minimal"
+        },
+
+        body: JSON.stringify({
+          answers: answers
+        })
+      }
+    );
+
+
+    if (!response.ok) {
+
+      const errorText =
+        await response.text();
+
+      console.error(errorText);
+
+      alert(
+        "Something went wrong while submitting. Please try again."
+      );
+
+      return;
+    }
+
+
+    document.getElementById("quiz").style.display = "none";
+
+    document.getElementById("success").classList.remove("hidden");
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+
+  }
+
+  catch (error) {
+
+    console.error(error);
+
+    alert(
+      "Could not connect to the server. Please check your internet connection."
+    );
+  }
+
+}
+
+</script>
+
+</body>
+</html>
+```
